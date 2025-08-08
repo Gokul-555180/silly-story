@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>✨ Silly Story Generator 3000 ✨</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Floating emojis */
+    .emoji {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatEmoji 10s linear infinite;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    @keyframes floatEmoji {
+      0% {transform: translateY(100vh) rotate(0deg);}
+      100% {transform: translateY(-10vh) rotate(360deg);}
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 60px 20px;
+      text-align: center;
+      color: #5d1451;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    input, button {
+      padding: 10px 15px;
+      font-size: 1rem;
+      margin: 10px;
+      border: 2px solid #fff;
+      border-radius: 50px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input {
+      width: 200px;
+      background: rgba(255,255,255,0.8);
+    }
+
+    button {
+      background-color: #ff4fa1;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ff77c4;
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    .story {
+      margin-top: 30px;
+      background-color: rgba(255,255,255,0.85);
+      border: 2px dashed #ff4fa1;
+      padding: 20px;
+      max-width: 600px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Emojis -->
+  <div id="emojiContainer"></div>
+
+  <div class="container">
+    <h1>✨ Silly Story Generator 3000 ✨</h1>
+    <input type="text" id="nameInput" placeholder="Enter your name..." />
+    <button id="generateBtn" onclick="generateStory()">Generate Story</button>
+    <div class="story" id="storyBox">Your story will appear here! 🦄</div>
+  </div>
+
+  <audio id="soundBoing" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto"></audio>
+  <audio id="soundPop" src="https://www.soundjay.com/buttons/sounds/button-09.mp3" preload="auto"></audio>
+
+  <script>
+    // Floating emoji generator
+    const emojiList = ["🦄","🍕","🍌","🌮","🐸","🎩","🛸","🍭","🐥","🪩","🦖","🎈"];
+    function spawnEmojis() {
+      for (let i=0; i<20; i++) {
+        let emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = (5 + Math.random()*5) + "s";
+        document.getElementById("emojiContainer").appendChild(emoji);
+      }
+    }
+    spawnEmojis();
+
+    // Sillify names randomly
+    function sillifyName(name) {
+      const sillyEndings = ["-a-licious"," the Great"," McGiggles"," of Candyland"," WaffleMaster"," PickleKing"];
+      if (Math.random() > 0.7) {
+        return name + sillyEndings[Math.floor(Math.random() * sillyEndings.length)];
+      }
+      return name;
+    }
+
+    // Massive silly story list
+    const stories = [];
+    for (let i=0; i<500; i++) {
+      stories.push(`{name} ${["found a talking teapot.","accidentally turned into a pancake.","had a dance-off with a flamingo.","invented invisible spaghetti.","was crowned ruler of Cheese Kingdom.","had to babysit 3 hyperactive penguins.","rode a dragon to the grocery store.","built a castle out of marshmallows.","taught a goldfish how to salsa dance.","got stuck in a giant bowl of jelly."][Math.floor(Math.random()*10)]}`);
+    }
+
+    // Generate Story Function
+    const buttonTexts = ["Generate Story", "Tell me another!", "Make me laugh!", "Hit me!", "Again!", "More nonsense!"];
+    function generateStory() {
+      const name = document.getElementById("nameInput").value.trim() || "Someone";
+      const sillyName = sillifyName(name);
+      const randomIndex = Math.floor(Math.random() * stories.length);
+      const storyText = stories[randomIndex].replace("{name}", sillyName);
+      document.getElementById("storyBox").innerHTML = `📚 ${storyText}`;
+      
+      // Play random sound
+      const sound = Math.random() > 0.5 ? document.getElementById("soundBoing") : document.getElementById("soundPop");
+      sound.currentTime = 0;
+      sound.play();
+
+      // Change button text
+      document.getElementById("generateBtn").textContent = buttonTexts[Math.floor(Math.random() * buttonTexts.length)];
+    }
+  </script>
+</body>
+</html>
